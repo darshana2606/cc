@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Currency Converter</title>
+  <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #83a4d4, #b6fbff);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background-color: #ffffff;
+        padding: 30px 35px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        width: 320px;
+        text-align: center;
+        transition: all 0.3s ease-in-out;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        color: #333;
+        font-size: 26px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        margin: 12px 0 5px;
+        text-align: left;
+        font-weight: bold;
+        color: #444;
+    }
+
+    input,
+    select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+        border-color: #007BFF;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 12px;
+        background-color: #007BFF;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    #result {
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 18px;
+        color: #222;
+        background-color: #e9f7ef;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #c3e6cb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Currency Converter</h1>
+    <form method="POST">
+      <label for="amount">Amount</label>
+      <input type="number" id="amount" name="amount" placeholder="Enter amount" required />
+
+      <label for="fromCurrency">From</label>
+      <select id="fromCurrency" name="fromCurrency" required>
+        <option value="INR">INR</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="CAD">CAD</option>
+        <option value="HKD">HKD</option>
+        <option value="KPW">KPW</option>
+      </select>
+
+      <label for="toCurrency">To</label>
+      <select id="toCurrency" name="toCurrency" required>
+        <option value="INR">INR</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="CAD">CAD</option> 
+        <option value="HKD">HKD</option> 
+        <option value="KPW">KPW</option>
+      </select>
+
+      <button type="submit">Convert</button>
+    </form>
+
+    <div id="result">{{ result if result else "Result will be shown here." }}</div>
+  </div>
+</body>
+</html>
